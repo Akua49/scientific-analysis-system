@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scirevia</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/guard.js"></script>
+  <script type="module" src="js/new-check.js"></script>
+</head>
+<body>
+  <!-- All texts are in js/i18n.js. data-i18n="key" shows the text for that key -->
+  <aside class="sidebar">
+    <div class="app"><span class="app-icon">S</span> Scirevia</div>
+    <nav>
+      <a href="index.html" class="nav-item active" aria-current="page"><img src="img/new-check.svg" alt=""><span data-i18n="newCheck"></span></a>
+      <!-- Report pages do not exist yet (SCI-28). Then change span to a and remove "later" -->
+      <p class="nav-title" data-i18n="report"></p>
+      <span class="nav-item later"><img src="img/overview.svg" alt=""><span data-i18n="overview"></span></span>
+      <span class="nav-item later"><img src="img/references.svg" alt=""><span data-i18n="references"></span></span>
+      <span class="nav-item later"><img src="img/citations.svg" alt=""><span data-i18n="citations"></span></span>
+      <span class="nav-item later"><img src="img/abstract.svg" alt=""><span data-i18n="abstract"></span></span>
+      <span class="nav-item later"><img src="img/requirements.svg" alt=""><span data-i18n="requirements"></span></span>
+      <span class="nav-item later"><img src="img/topic.svg" alt=""><span data-i18n="topic"></span></span>
+      <p class="nav-note" data-i18n="reportLater"></p>
+    </nav>
+    <div class="account">
+      <span id="user-email"></span>
+      <button type="button" id="log-out" class="text-button" data-i18n="logOut"></button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="page-header">
+      <div>
+        <h1 data-i18n="newCheck"></h1>
+        <p data-i18n="subtitle"></p>
+      </div>
+      <div class="languages" role="group" aria-label="Тіл / Язык / Language">
+        <button type="button" data-lang="kk" lang="kk" title="Қазақша">KZ</button>
+        <button type="button" data-lang="ru" lang="ru" title="Русский">RU</button>
+        <button type="button" data-lang="en" lang="en" title="English">EN</button>
+      </div>
+    </header>
+
+    <!-- State 1: settings -->
+    <form id="check-form" class="body" novalidate>
+      <div class="left">
+        <section class="card">
+          <h2><span class="step">1</span><span data-i18n="document"></span></h2>
+          <label id="drop-zone" class="drop-zone">
+            <input id="file-input" type="file" accept=".docx,.pdf">
+            <img src="img/upload.svg" alt="">
+            <strong data-i18n="dropFile"></strong>
+            <span data-i18n="fileRules"></span>
+          </label>
+          <div id="file" class="file" hidden>
+            <img src="img/new-check.svg" alt="">
+            <span class="file-text"><strong id="file-name"></strong><small id="file-meta"></small></span>
+            <span id="file-status" class="status" role="status"></span>
+            <button type="button" id="remove-file" class="text-button" data-i18n="remove"></button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2><span class="step">2</span><span data-i18n="whatToCheck"></span></h2>
+            <label class="select-all"><input id="select-all" type="checkbox"><span data-i18n="selectAll"></span></label>
+          </div>
+          <div id="checks-list" class="rows"></div>
+        </section>
+      </div>
+
+      <div class="right">
+        <section class="card">
+          <h2><span class="step">3</span><span data-i18n="requirements"></span></h2>
+          <p id="requirements-off" class="note" data-i18n="requirementsOff" hidden></p>
+          <fieldset id="requirements-fields">
+            <label for="template" data-i18n="template"></label>
+            <select id="template">
+              <option value="aitu-diploma" data-i18n="templateDiploma"></option>
+              <option value="" data-i18n="noTemplate"></option>
+            </select>
+            <label for="requirement-input" data-i18n="ownRequirements"></label>
+            <div class="add-row">
+              <input id="requirement-input" type="text" data-i18n-placeholder="requirementExample">
+              <button type="button" id="add-requirement" class="button secondary" data-i18n="add"></button>
+            </div>
+            <ul id="requirements-list"></ul>
+          </fieldset>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="privacy"></h2>
+          <label class="consent">
+            <input id="llm-consent" type="checkbox">
+            <span><strong data-i18n="allowAi"></strong><small data-i18n="aiNote"></small></span>
+          </label>
+        </section>
+
+        <div class="start">
+          <button id="start" class="button primary" aria-describedby="hint" data-i18n="start"></button>
+          <p id="hint" role="status"></p>
+          <p id="error" class="error" role="alert" hidden></p>
+        </div>
+      </div>
+    </form>
+
+    <!-- State 2: progress -->
+    <section id="progress" class="card" hidden>
+      <h2 id="progress-title" tabindex="-1"></h2>
+      <div id="progress-list" class="rows"></div>
+      <button type="button" id="again" class="button secondary" data-i18n="checkAnother" hidden></button>
+    </section>
+  </main>
+</body>
+</html>
