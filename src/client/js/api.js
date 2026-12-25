@@ -1,25 +1,48 @@
 // All requests to the server live here.
 // Paths and field names follow docs/api/openapi-server.yaml.
+import { getToken } from './session.js';
 
-// true  – fake answers, no server needed
-// false – real requests to Meruert's server
-const USE_MOCK = true;
+// true – fake answers, false – real requests to the server
+const USE_MOCK = true;         // login, registration and document upload
+const USE_MOCK_CHECKS = true;  // checks: the server does not have them yet
 const BASE_URL = 'http://localhost:3000/api';
 
 async function request(path, options = {}) {
-  const token = localStorage.getItem('token');
+  const token = getToken();
   const headers = { ...options.headers };
   if (token) headers.Authorization = `Bearer ${token}`;
 
   const response = await fetch(BASE_URL + path, { ...options, headers });
+  const body = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const body = await response.json().catch(() => ({}));
-    throw new Error(body.message || `Server error (${response.status})`);
+    const error = new Error(body.message || `Server error (${response.status})`);
+    error.status = response.status; // pages choose the text for the user by this number
+    throw error;
   }
-  return response.json();
+  return body;
 }
 
-// POST /documents → { id, filename, ... }
+function postJson(path, data) {
+  return request(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+}
+
+// POST /auth/register
+export function register(name, email, password) {
+  if (USE_MOCK) return wait(500);
+  return postJson('/auth/register', { name, email, password });
+}
+
+// POST /auth/login → { token, role }
+export function login(email, password) {
+  if (USE_MOCK) return mockLogin();
+  return postJson('/auth/login', { email, password });
+}
+
+// POST /documents → { id, filename, pages, language }
 export function uploadDocument(file) {
   if (USE_MOCK) return mockUpload(file);
   const body = new FormData();
@@ -29,23 +52,25 @@ export function uploadDocument(file) {
 
 // POST /checks → { jobId, status }
 export function startCheck(settings) {
-  if (USE_MOCK) return mockStart(settings);
-  return request('/checks', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(settings),
-  });
+  if (USE_MOCK_CHECKS) return mockStart(settings);
+  return postJson('/checks', settings);
 }
 
 // GET /checks/{jobId} → { jobId, status, progress }
 export function getCheck(jobId) {
-  if (USE_MOCK) return mockStatus(jobId);
+  if (USE_MOCK_CHECKS) return mockStatus(jobId);
   return request(`/checks/${encodeURIComponent(jobId)}`);
 }
 
 // ---------- Fake server ----------
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 let mockJob = null;
+
+// Accepts any e-mail and password
+async function mockLogin() {
+  await wait(500);
+  return { token: 'demo', role: 'student' };
+}
 
 async function mockUpload(file) {
   await wait(500);

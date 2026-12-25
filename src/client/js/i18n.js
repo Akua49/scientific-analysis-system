@@ -2,6 +2,27 @@
 // kk is the standard code for Kazakh (the button shows KZ).
 const TEXTS = {
   en: {
+    // Login and registration
+    logOut: 'Log out',
+    loginTitle: 'Log in',
+    registerTitle: 'Create an account',
+    aboutScirevia: 'Scirevia checks references, citations and requirements in scientific texts.',
+    name: 'Name',
+    email: 'E-mail',
+    password: 'Password',
+    showPassword: 'Show password',
+    loginButton: 'Log in',
+    registerButton: 'Create account',
+    noAccount: 'No account yet?',
+    haveAccount: 'Already have an account?',
+    errorName: 'Enter your name.',
+    errorEmail: 'Enter an e-mail like name@astanait.edu.kz.',
+    errorPassword: 'Enter your password.',
+    errorPasswordShort: 'The password must have at least 8 characters.',
+    errorLogin: 'Wrong e-mail or password.',
+    errorEmailTaken: 'This e-mail is already registered. Try to log in.',
+
+    // New check
     newCheck: 'New check',
     subtitle: 'Upload a scientific text and choose what to check.',
     report: 'Report',
@@ -69,6 +90,27 @@ const TEXTS = {
   },
 
   ru: {
+    // Login and registration
+    logOut: 'Выйти',
+    loginTitle: 'Вход',
+    registerTitle: 'Регистрация',
+    aboutScirevia: 'Scirevia проверяет источники, цитаты и требования в научных текстах.',
+    name: 'Имя',
+    email: 'Эл. почта',
+    password: 'Пароль',
+    showPassword: 'Показать пароль',
+    loginButton: 'Войти',
+    registerButton: 'Зарегистрироваться',
+    noAccount: 'Ещё нет аккаунта?',
+    haveAccount: 'Уже есть аккаунт?',
+    errorName: 'Введите имя.',
+    errorEmail: 'Введите почту, например name@astanait.edu.kz.',
+    errorPassword: 'Введите пароль.',
+    errorPasswordShort: 'В пароле должно быть не меньше 8 символов.',
+    errorLogin: 'Неверная почта или пароль.',
+    errorEmailTaken: 'Эта почта уже зарегистрирована. Попробуйте войти.',
+
+    // New check
     newCheck: 'Новая проверка',
     subtitle: 'Загрузите научный текст и выберите, что проверить.',
     report: 'Отчёт',
@@ -136,6 +178,27 @@ const TEXTS = {
   },
 
   kk: {
+    // Login and registration
+    logOut: 'Шығу',
+    loginTitle: 'Кіру',
+    registerTitle: 'Тіркелу',
+    aboutScirevia: 'Scirevia ғылыми мәтіндердегі дереккөздерді, дәйексөздерді және талаптарды тексереді.',
+    name: 'Аты',
+    email: 'Эл. пошта',
+    password: 'Құпиясөз',
+    showPassword: 'Құпиясөзді көрсету',
+    loginButton: 'Кіру',
+    registerButton: 'Тіркелу',
+    noAccount: 'Аккаунтыңыз жоқ па?',
+    haveAccount: 'Аккаунтыңыз бар ма?',
+    errorName: 'Атыңызды енгізіңіз.',
+    errorEmail: 'Поштаңызды енгізіңіз, мысалы: name@astanait.edu.kz.',
+    errorPassword: 'Құпиясөзді енгізіңіз.',
+    errorPasswordShort: 'Құпиясөз кемінде 8 таңбадан тұруы керек.',
+    errorLogin: 'Пошта немесе құпиясөз қате.',
+    errorEmailTaken: 'Бұл пошта тіркелген. Кіріп көріңіз.',
+
+    // New check
     newCheck: 'Жаңа тексеру',
     subtitle: 'Ғылыми мәтінді жүктеп, нені тексеру керегін таңдаңыз.',
     report: 'Есеп',
@@ -224,7 +287,6 @@ export function initLanguage(onChange) {
 
   function apply() {
     document.documentElement.lang = language;
-    document.title = `Scirevia – ${t('newCheck')}`;
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
     buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.lang === language));

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scirevia</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/login.js"></script>
+</head>
+<body class="login-page">
+  <header class="login-header">
+    <div class="app"><span class="app-icon">S</span> Scirevia</div>
+    <div class="languages" role="group" aria-label="Тіл / Язык / Language">
+      <button type="button" data-lang="kk" lang="kk" title="Қазақша">KZ</button>
+      <button type="button" data-lang="ru" lang="ru" title="Русский">RU</button>
+      <button type="button" data-lang="en" lang="en" title="English">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="title"></h1>
+    <p class="login-about" data-i18n="aboutScirevia"></p>
+
+    <!-- One form for login and registration: the name is needed only for registration -->
+    <form id="login-form" class="card" novalidate>
+      <div id="name-field" class="field" hidden>
+        <label for="name" data-i18n="name"></label>
+        <input id="name" type="text" autocomplete="name" aria-describedby="name-error">
+        <p id="name-error" class="field-error"></p>
+      </div>
+      <div class="field">
+        <label for="email" data-i18n="email"></label>
+        <input id="email" type="email" autocomplete="username" placeholder="name@astanait.edu.kz" aria-describedby="email-error">
+        <p id="email-error" class="field-error"></p>
+      </div>
+      <div class="field">
+        <label for="password" data-i18n="password"></label>
+        <input id="password" type="password" aria-describedby="password-error">
+        <p id="password-error" class="field-error"></p>
+        <label class="show-password"><input id="show-password" type="checkbox"><span data-i18n="showPassword"></span></label>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button id="submit" class="button primary"></button>
+    </form>
+
+    <p class="switch-mode"><span id="switch-question"></span>
+      <button type="button" id="switch-mode" class="text-button"></button></p>
+  </main>
+</body>
+</html>

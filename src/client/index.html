@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scirevia</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/guard.js"></script>
   <script type="module" src="js/new-check.js"></script>
 </head>
 <body>
@@ -23,6 +24,10 @@
       <span class="nav-item later"><img src="img/topic.svg" alt=""><span data-i18n="topic"></span></span>
       <p class="nav-note" data-i18n="reportLater"></p>
     </nav>
+    <div class="account">
+      <span id="user-email"></span>
+      <button type="button" id="log-out" class="text-button" data-i18n="logOut"></button>
+    </div>
   </aside>
 
   <main>

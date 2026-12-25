@@ -1,4 +1,5 @@
 import { uploadDocument, startCheck, getCheck } from './api.js';
+import { getEmail, logOut } from './session.js';
 import { t, initLanguage } from './i18n.js';
 
 const MAX_SIZE = 20 * 1024 * 1024; // 20 MB, FR-01
@@ -32,7 +33,7 @@ async function selectFile(chosen) {
   } catch (error) {
     console.error(error);
     current.status = 'uploadFailed';
-    if (file === current) showError('errorServer');
+    if (file === current) handleServerError(error);
   }
   renderFile(); // shows the latest file, even if the user has changed it
 }
@@ -186,7 +187,7 @@ $('check-form').addEventListener('submit', async (event) => {
     console.error(error);
     job = null;
     renderProgress();
-    showError('errorServer');
+    handleServerError(error);
   } finally {
     $('start').disabled = false;
   }
@@ -238,7 +239,16 @@ $('again').addEventListener('click', () => {
   $('file-input').focus();
 });
 
-// ---------- Errors and language ----------
+// ---------- User, errors and language ----------
+$('user-email').textContent = getEmail();
+$('log-out').addEventListener('click', logOut);
+
+function handleServerError(error) {
+  if (error.status === 401) return logOut(); // the token is wrong or too old
+  const errors = { 413: 'errorSize', 415: 'errorType' };
+  showError(errors[error.status] ?? 'errorServer');
+}
+
 function showError(key) {
   errorKey = key;
   $('error').textContent = key ? t(key) : '';
@@ -247,6 +257,7 @@ function showError(key) {
 
 // Draws everything now and again after each language change
 initLanguage(() => {
+  document.title = `Scirevia – ${t('newCheck')}`;
   renderFile();
   renderChecks();
   renderRequirements();
