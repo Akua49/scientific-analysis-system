@@ -87,6 +87,39 @@ const TEXTS = {
     errorSize: 'The file is larger than 20 MB.',
     errorEmpty: 'The file is empty.',
     errorServer: 'The server did not respond correctly. Please try again.',
+
+    // Report: references
+    openReport: 'Open report',
+    demoReport: 'This is a sample report. Real results will appear when the check works on the server.',
+    loadingReport: 'Loading the report…',
+    noReport: 'There is no report yet. Start a check first.',
+    reportNotReady: 'The check is not finished yet. Try again in a minute.',
+    noReferences: 'No references were found in the document.',
+    tryAgain: 'Try again',
+    exportCsv: 'Download table (CSV)',
+    totals: 'Sources: {total}, need attention: {problems}',
+    filterLabel: 'Show sources',
+    all: 'All',
+    not_found: 'Not found',
+    broken: 'Broken link',
+    mismatch: 'Data differ',
+    unverified: 'Not verified',
+    ok: 'Correct',
+    adviceNotFound: 'Not found in Crossref, OpenAlex or Semantic Scholar. The source may not exist: check the title and authors.',
+    adviceBroken: 'The link does not open. Replace it or add a DOI.',
+    adviceBrokenCode: 'The link does not open (error {code}). Replace it or add a DOI.',
+    adviceRestricted: 'The site does not allow automatic checks. Open the link yourself.',
+    adviceTimeout: 'The site did not respond in time. Open the link yourself later.',
+    adviceRedirected: 'The link leads to a new address. It is better to update it.',
+    adviceMismatch: '{field}: “{inDocument}” in the document, “{found}” in the database.',
+    fieldTitle: 'Title',
+    fieldAuthors: 'Authors',
+    fieldYear: 'Year',
+    csvNumber: 'No.',
+    csvSource: 'Source',
+    csvLink: 'Link',
+    csvResult: 'Result',
+    csvAdvice: 'Comment',
   },
 
   ru: {
@@ -175,6 +208,39 @@ const TEXTS = {
     errorSize: 'Файл больше 20 МБ.',
     errorEmpty: 'Файл пустой.',
     errorServer: 'Сервер не ответил как нужно. Попробуйте ещё раз.',
+
+    // Report: references
+    openReport: 'Открыть отчёт',
+    demoReport: 'Это пример отчёта. Настоящие результаты появятся, когда проверка заработает на сервере.',
+    loadingReport: 'Загружаем отчёт…',
+    noReport: 'Отчёта пока нет. Сначала запустите проверку.',
+    reportNotReady: 'Проверка ещё не закончилась. Попробуйте через минуту.',
+    noReferences: 'В документе не найден список источников.',
+    tryAgain: 'Попробовать ещё раз',
+    exportCsv: 'Скачать таблицу (CSV)',
+    totals: 'Источников: {total}, требуют внимания: {problems}',
+    filterLabel: 'Показать источники',
+    all: 'Все',
+    not_found: 'Не найден',
+    broken: 'Ссылка не работает',
+    mismatch: 'Данные расходятся',
+    unverified: 'Не проверен',
+    ok: 'Верно',
+    adviceNotFound: 'Не найден в Crossref, OpenAlex и Semantic Scholar. Возможно, источника не существует: проверьте название и авторов.',
+    adviceBroken: 'Ссылка не открывается. Замените её или добавьте DOI.',
+    adviceBrokenCode: 'Ссылка не открывается (ошибка {code}). Замените её или добавьте DOI.',
+    adviceRestricted: 'Сайт не разрешает автоматическую проверку. Откройте ссылку сами.',
+    adviceTimeout: 'Сайт не ответил вовремя. Откройте ссылку сами позже.',
+    adviceRedirected: 'Ссылка ведёт на новый адрес. Лучше её обновить.',
+    adviceMismatch: '{field}: в документе «{inDocument}», в базе «{found}».',
+    fieldTitle: 'Название',
+    fieldAuthors: 'Авторы',
+    fieldYear: 'Год',
+    csvNumber: '№',
+    csvSource: 'Источник',
+    csvLink: 'Ссылка',
+    csvResult: 'Результат',
+    csvAdvice: 'Комментарий',
   },
 
   kk: {
@@ -263,6 +329,39 @@ const TEXTS = {
     errorSize: 'Файл 20 МБ-тан үлкен.',
     errorEmpty: 'Файл бос.',
     errorServer: 'Сервер дұрыс жауап бермеді. Қайталап көріңіз.',
+
+    // Report: references
+    openReport: 'Есепті ашу',
+    demoReport: 'Бұл есептің үлгісі. Нақты нәтижелер тексеру серверде іске қосылғанда пайда болады.',
+    loadingReport: 'Есеп жүктелуде…',
+    noReport: 'Әзірге есеп жоқ. Алдымен тексеруді бастаңыз.',
+    reportNotReady: 'Тексеру әлі аяқталған жоқ. Бір минуттан кейін қайталап көріңіз.',
+    noReferences: 'Құжатта дереккөздер тізімі табылмады.',
+    tryAgain: 'Қайталап көру',
+    exportCsv: 'Кестені жүктеп алу (CSV)',
+    totals: 'Дереккөздер: {total}, назар аударуды қажет етеді: {problems}',
+    filterLabel: 'Дереккөздерді көрсету',
+    all: 'Барлығы',
+    not_found: 'Табылмады',
+    broken: 'Сілтеме ашылмайды',
+    mismatch: 'Деректер сәйкес емес',
+    unverified: 'Тексерілмеді',
+    ok: 'Дұрыс',
+    adviceNotFound: 'Crossref, OpenAlex және Semantic Scholar базаларында табылмады. Мұндай дереккөз болмауы мүмкін: атауы мен авторларын тексеріңіз.',
+    adviceBroken: 'Сілтеме ашылмайды. Оны ауыстырыңыз немесе DOI қосыңыз.',
+    adviceBrokenCode: 'Сілтеме ашылмайды ({code} қатесі). Оны ауыстырыңыз немесе DOI қосыңыз.',
+    adviceRestricted: 'Сайт автоматты тексеруге рұқсат бермейді. Сілтемені өзіңіз ашып көріңіз.',
+    adviceTimeout: 'Сайт уақытында жауап бермеді. Сілтемені кейінірек өзіңіз ашып көріңіз.',
+    adviceRedirected: 'Сілтеме жаңа мекенжайға апарады. Оны жаңартқан дұрыс.',
+    adviceMismatch: '{field}: құжатта «{inDocument}», базада «{found}».',
+    fieldTitle: 'Атауы',
+    fieldAuthors: 'Авторлары',
+    fieldYear: 'Жылы',
+    csvNumber: '№',
+    csvSource: 'Дереккөз',
+    csvLink: 'Сілтеме',
+    csvResult: 'Нәтиже',
+    csvAdvice: 'Түсініктеме',
   },
 };
 
@@ -277,8 +376,9 @@ function readSavedLanguage() {
 }
 
 // Returns the text for the current language
-export function t(key) {
-  return TEXTS[language][key];
+// t('totals', { total: 12 }) puts 12 in place of {total}
+export function t(key, values = {}) {
+  return TEXTS[language][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
 }
 
 // Puts texts on the page and calls onChange after every language change
