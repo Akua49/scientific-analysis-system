@@ -1,5 +1,6 @@
 import { uploadDocument, startCheck, getCheck } from './api.js';
-import { getEmail, logOut } from './session.js';
+import { logOut, saveLastReport } from './session.js';
+import { renderSidebar } from './sidebar.js';
 import { t, initLanguage } from './i18n.js';
 
 const MAX_SIZE = 20 * 1024 * 1024; // 20 MB, FR-01
@@ -207,8 +208,12 @@ async function followProgress(jobId, checks) {
       await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL));
     }
   }
+  if (job.status === 'done') {
+    saveLastReport(jobId, file.name);
+    $('open-report').href = `references.html?job=${encodeURIComponent(jobId)}`;
+    renderSidebar('newCheck'); // the report is now available in the menu
+  }
   $('progress-title').focus(); // screen readers announce the result
-  // Next task (SCI-28): open the report here
 }
 
 function renderProgress() {
@@ -218,7 +223,9 @@ function renderProgress() {
 
   const titles = { done: 'completed', failed: 'failedTitle' };
   $('progress-title').textContent = t(titles[job.status] ?? 'checking');
-  $('again').hidden = !titles[job.status];
+  $('finished').hidden = !titles[job.status];
+  // Only the References page is ready, so there is nothing to open without this check
+  $('open-report').hidden = job.status !== 'done' || !job.checks.includes('references');
   $('progress-list').innerHTML = job.checks.map((id) => {
     const known = ['queued', 'running', 'done', 'failed'];
     const status = known.includes(job.progress[id]) ? job.progress[id] : 'queued';
@@ -239,10 +246,7 @@ $('again').addEventListener('click', () => {
   $('file-input').focus();
 });
 
-// ---------- User, errors and language ----------
-$('user-email').textContent = getEmail();
-$('log-out').addEventListener('click', logOut);
-
+// ---------- Errors and language ----------
 function handleServerError(error) {
   if (error.status === 401) return logOut(); // the token is wrong or too old
   const errors = { 413: 'errorSize', 415: 'errorType' };
@@ -258,6 +262,7 @@ function showError(key) {
 // Draws everything now and again after each language change
 initLanguage(() => {
   document.title = `Scirevia – ${t('newCheck')}`;
+  renderSidebar('newCheck');
   renderFile();
   renderChecks();
   renderRequirements();

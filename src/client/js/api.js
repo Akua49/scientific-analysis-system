@@ -1,6 +1,7 @@
 // All requests to the server live here.
 // Paths and field names follow docs/api/openapi-server.yaml.
 import { getToken } from './session.js';
+import { DEMO_REFERENCES } from './mock-report.js';
 
 // true – fake answers, false – real requests to the server
 const USE_MOCK = true;         // login, registration and document upload
@@ -62,6 +63,16 @@ export function getCheck(jobId) {
   return request(`/checks/${encodeURIComponent(jobId)}`);
 }
 
+// GET /checks/{jobId}/report → { jobId, sections: { references: [...] } }
+// The fields of one reference are described in mock-report.js
+export function getReport(jobId) {
+  if (USE_MOCK_CHECKS) return mockReport(jobId);
+  return request(`/checks/${encodeURIComponent(jobId)}/report`);
+}
+
+// Pages show a note when the results are not real
+export const isDemoReport = USE_MOCK_CHECKS;
+
 // ---------- Fake server ----------
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 let mockJob = null;
@@ -97,4 +108,9 @@ async function mockStatus(jobId) {
   const status = mockJob.finished >= checks.length ? 'done' : 'running';
   mockJob.finished += 1;
   return { jobId, status, progress };
+}
+
+async function mockReport(jobId) {
+  await wait(400);
+  return { jobId, sections: { references: DEMO_REFERENCES } };
 }

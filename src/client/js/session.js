@@ -12,8 +12,18 @@ export function getEmail() {
   return localStorage.getItem('email') ?? '';
 }
 
+// The last finished check, so that the menu can open its report
+export function saveLastReport(jobId, fileName) {
+  localStorage.setItem('lastReport', JSON.stringify({ jobId, fileName }));
+}
+
+export function getLastReport() {
+  return JSON.parse(localStorage.getItem('lastReport')); // null if there is none
+}
+
 export function logOut() {
   localStorage.removeItem('token');
   localStorage.removeItem('email');
+  localStorage.removeItem('lastReport');
   location.replace('login.html');
 }

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scirevia</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/guard.js"></script>
+  <script type="module" src="js/references.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside> <!-- filled by js/sidebar.js -->
+
+  <main>
+    <header class="page-header">
+      <div>
+        <h1 data-i18n="references"></h1>
+        <p id="file-name"></p>
+      </div>
+      <div class="languages" role="group" aria-label="Тіл / Язык / Language">
+        <button type="button" data-lang="kk" lang="kk" title="Қазақша">KZ</button>
+        <button type="button" data-lang="ru" lang="ru" title="Русский">RU</button>
+        <button type="button" data-lang="en" lang="en" title="English">EN</button>
+      </div>
+    </header>
+
+    <p id="demo" class="demo" data-i18n="demoReport" hidden></p>
+
+    <!-- Loading, error or an empty list -->
+    <section id="message" class="card" role="status">
+      <p id="message-text"></p>
+      <a id="message-link" class="button secondary" href="index.html" data-i18n="newCheck" hidden></a>
+      <button type="button" id="retry" class="button secondary" data-i18n="tryAgain" hidden></button>
+    </section>
+
+    <section id="report" class="card" hidden>
+      <div class="report-header">
+        <h2 id="totals"></h2>
+        <button type="button" id="export" class="button secondary" data-i18n="exportCsv"></button>
+      </div>
+      <div id="filters" class="filters" role="group"></div>
+      <ol id="references-list" class="rows"></ol>
+    </section>
+  </main>
+</body>
+</html>
