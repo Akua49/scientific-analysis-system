@@ -1,12 +1,13 @@
 openapi: 3.0.3
 info:
   title: Scirevia Analysis Service API
-  version: 0.1.0-draft
+  version: 0.2.0
   description: |
     Draft contract between the Node.js server and the Python/FastAPI analysis service (ADR-003, ADR-005).
     Every check is asynchronous: the service answers 202 and later posts results to the server callback
     POST /internal/jobs/{jobId}/result, authenticated with a shared secret.
-    Status: draft for pre-defense 1 (SCI-9).
+    Status: proposed for PA2 review (SCI-9). Changes after the proof of concept: label not_assessed,
+    fields refIndex, needsReview, warnings and reason, response 401, jobId pattern.
 servers:
   - url: http://analysis:8000
     description: Analysis service inside Docker Compose
@@ -31,6 +32,7 @@ paths:
                 format: { type: string, enum: [docx, pdf] }
       responses:
         '202': { $ref: '#/components/responses/Accepted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
 
   /analyze/references:
     post:
@@ -43,6 +45,7 @@ paths:
               $ref: '#/components/schemas/AnalyzeBase'
       responses:
         '202': { $ref: '#/components/responses/Accepted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
 
   /analyze/citations:
     post:
@@ -71,6 +74,7 @@ paths:
               references: [{ index: 3, doi: "10.18653/v1/D19-1410" }]
       responses:
         '202': { $ref: '#/components/responses/Accepted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
 
   /analyze/abstract:
     post:
@@ -88,6 +92,7 @@ paths:
                     body: { type: string }
       responses:
         '202': { $ref: '#/components/responses/Accepted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
 
   /analyze/requirements:
     post:
@@ -109,6 +114,7 @@ paths:
                       items: { type: string }
       responses:
         '202': { $ref: '#/components/responses/Accepted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
 
   /analyze/topic:
     post:
@@ -126,6 +132,7 @@ paths:
                 abstract: { type: string }
       responses:
         '202': { $ref: '#/components/responses/Accepted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
 
   /topics/index:
     post:
@@ -206,12 +213,15 @@ components:
               jobId: { type: string }
               status: { type: string, example: queued }
 
+    Unauthorized:
+      description: Missing or wrong shared secret
+
   schemas:
     AnalyzeBase:
       type: object
       required: [jobId]
       properties:
-        jobId: { type: string }
+        jobId: { type: string, pattern: '^[A-Za-z0-9_-]{1,64}$' }
         lang: { type: string, enum: [ru, kk, en] }
         llmConsent: { type: boolean, default: false }
         references:
@@ -244,8 +254,14 @@ components:
               id: { type: string }
               label:
                 type: string
-                enum: [supported, partially_supported, not_supported, source_unavailable]
-              score: { type: number }
-              sourceFragment: { type: string }
+                enum: [supported, partially_supported, not_supported, source_unavailable, not_assessed]
+              refIndex: { type: integer }
+              score: { type: number, nullable: true }
+              needsReview: { type: boolean, description: A person has to look at this result }
+              warnings:
+                type: array
+                items: { type: string, enum: [cross_language, negation_differs, number_not_in_source] }
+              reason: { type: string, description: Why the citation was not judged }
+              sourceFragment: { type: string, nullable: true }
               sourceType: { type: string, enum: [full_text, abstract] }
-              sourceUrl: { type: string }
+              sourceUrl: { type: string, nullable: true }
