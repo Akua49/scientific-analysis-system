@@ -11,6 +11,7 @@ class User {
   name, email unique
   passwordHash
   role: student|supervisor|admin
+  consentAt, consentVersion
 }
 class Document {
   _id, userId
