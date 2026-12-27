@@ -100,6 +100,17 @@ paths:
                 type: array
                 items: { $ref: '#/components/schemas/Document' }
 
+  /documents/{documentId}:
+    parameters:
+      - $ref: '#/components/parameters/DocumentId'
+    delete:
+      tags: [documents]
+      summary: Delete a document, its file and its reports (FR-72)
+      responses:
+        '204': { description: Deleted }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /documents/{documentId}/structure:
     parameters:
       - $ref: '#/components/parameters/DocumentId'
