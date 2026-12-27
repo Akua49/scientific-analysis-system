@@ -1,0 +1,5 @@
+digraph { rankdir=LR; nodesep=0.35; ranksep=0.6; compound=true; node [shape=box style="filled,rounded" fontname="Arial" fontsize=15 fontcolor=white fillcolor="#1168bd" color="#0b4884" margin="0.16,0.11"]; edge [fontname="Arial" fontsize=13 color="#555555"];
+ b [label="Browser" fillcolor="#08427b"];
+ subgraph cluster_h { label="Host located in Kazakhstan (AITU server or local VPS)"; fontname="Arial"; fontsize=15; style=dashed; color="#1168bd"; margin=16;
+ p [label="Reverse proxy\nTLS, static client"]; s [label="server\n:3000"]; a [label="analysis\n:8000\n(internal only)"]; m [label="mongodb\n:27017\n(internal only)" shape=cylinder]; p->s; s->a [dir=both]; s->m; }
+ e [label="Scholarly APIs,\nweb sites" fillcolor="#777777" color="#555555"]; b->p [label=" HTTPS"]; a->e [label=" DOI and title only"]; s->e [label=" URL only"]; }

@@ -1,0 +1,407 @@
+[
+ {
+  "id": "s1-1",
+  "source": 1,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "After five years, 31% of web links in student theses no longer opened.",
+  "sourceText": "Link rot was measured in 1,200 student theses. After five years, 31% of the web links no longer opened. Links to university repositories were more stable than links to news sites. The study did not check whether the content of working links had changed.",
+  "label": "supported"
+ },
+ {
+  "id": "s1-2",
+  "source": 1,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "Links to university repositories are more stable than links to news sites.",
+  "sourceText": "Link rot was measured in 1,200 student theses. After five years, 31% of the web links no longer opened. Links to university repositories were more stable than links to news sites. The study did not check whether the content of working links had changed.",
+  "label": "supported"
+ },
+ {
+  "id": "s1-3",
+  "source": 1,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "Most links in theses break within five years, mainly on news sites.",
+  "sourceText": "Link rot was measured in 1,200 student theses. After five years, 31% of the web links no longer opened. Links to university repositories were more stable than links to news sites. The study did not check whether the content of working links had changed.",
+  "label": "partially_supported"
+ },
+ {
+  "id": "s1-4",
+  "source": 1,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "The study showed that the content of working links had changed.",
+  "sourceText": "Link rot was measured in 1,200 student theses. After five years, 31% of the web links no longer opened. Links to university repositories were more stable than links to news sites. The study did not check whether the content of working links had changed.",
+  "label": "not_supported"
+ },
+ {
+  "id": "s1-5",
+  "source": 1,
+  "sourceLang": "en",
+  "claimLang": "ru",
+  "claim": "Через пять лет 31% веб-ссылок в студенческих работах не открывался.",
+  "sourceText": "Link rot was measured in 1,200 student theses. After five years, 31% of the web links no longer opened. Links to university repositories were more stable than links to news sites. The study did not check whether the content of working links had changed.",
+  "label": "supported"
+ },
+ {
+  "id": "s2-1",
+  "source": 2,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "The encoder maps translations to nearby vectors.",
+  "sourceText": "A bilingual encoder was trained on parallel sentences. It maps translations to nearby vectors. On short sentences the encoder found the correct translation in 92% of cases. Accuracy fell for long paragraphs, and no tests were made for low-resource languages.",
+  "label": "supported"
+ },
+ {
+  "id": "s2-2",
+  "source": 2,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "The encoder finds correct translations in 92% of cases for texts of any length.",
+  "sourceText": "A bilingual encoder was trained on parallel sentences. It maps translations to nearby vectors. On short sentences the encoder found the correct translation in 92% of cases. Accuracy fell for long paragraphs, and no tests were made for low-resource languages.",
+  "label": "partially_supported"
+ },
+ {
+  "id": "s2-3",
+  "source": 2,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "The encoder was tested successfully on low-resource languages.",
+  "sourceText": "A bilingual encoder was trained on parallel sentences. It maps translations to nearby vectors. On short sentences the encoder found the correct translation in 92% of cases. Accuracy fell for long paragraphs, and no tests were made for low-resource languages.",
+  "label": "not_supported"
+ },
+ {
+  "id": "s2-4",
+  "source": 2,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "Accuracy increased for long paragraphs.",
+  "sourceText": "A bilingual encoder was trained on parallel sentences. It maps translations to nearby vectors. On short sentences the encoder found the correct translation in 92% of cases. Accuracy fell for long paragraphs, and no tests were made for low-resource languages.",
+  "label": "not_supported"
+ },
+ {
+  "id": "s2-5",
+  "source": 2,
+  "sourceLang": "en",
+  "claimLang": "ru",
+  "claim": "Кодировщик сопоставляет переводам близкие векторы.",
+  "sourceText": "A bilingual encoder was trained on parallel sentences. It maps translations to nearby vectors. On short sentences the encoder found the correct translation in 92% of cases. Accuracy fell for long paragraphs, and no tests were made for low-resource languages.",
+  "label": "supported"
+ },
+ {
+  "id": "s3-1",
+  "source": 3,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "Automatic checking took 6 minutes per document and manual checking took 25 minutes.",
+  "sourceText": "Reviewers compared manual and automatic checking of reference lists. Automatic checking took 6 minutes per document, while manual checking took 25 minutes. Both groups found a similar number of errors. Only ten reviewers took part, so the result is preliminary.",
+  "label": "supported"
+ },
+ {
+  "id": "s3-2",
+  "source": 3,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "Both groups of reviewers found a similar number of errors.",
+  "sourceText": "Reviewers compared manual and automatic checking of reference lists. Automatic checking took 6 minutes per document, while manual checking took 25 minutes. Both groups found a similar number of errors. Only ten reviewers took part, so the result is preliminary.",
+  "label": "supported"
+ },
+ {
+  "id": "s3-3",
+  "source": 3,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "Automatic checking is faster and finds more errors than manual checking.",
+  "sourceText": "Reviewers compared manual and automatic checking of reference lists. Automatic checking took 6 minutes per document, while manual checking took 25 minutes. Both groups found a similar number of errors. Only ten reviewers took part, so the result is preliminary.",
+  "label": "partially_supported"
+ },
+ {
+  "id": "s3-4",
+  "source": 3,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "Manual checking took less time than automatic checking.",
+  "sourceText": "Reviewers compared manual and automatic checking of reference lists. Automatic checking took 6 minutes per document, while manual checking took 25 minutes. Both groups found a similar number of errors. Only ten reviewers took part, so the result is preliminary.",
+  "label": "not_supported"
+ },
+ {
+  "id": "s3-5",
+  "source": 3,
+  "sourceLang": "en",
+  "claimLang": "ru",
+  "claim": "Обе группы рецензентов нашли примерно одинаковое число ошибок.",
+  "sourceText": "Reviewers compared manual and automatic checking of reference lists. Automatic checking took 6 minutes per document, while manual checking took 25 minutes. Both groups found a similar number of errors. Only ten reviewers took part, so the result is preliminary.",
+  "label": "supported"
+ },
+ {
+  "id": "s4-1",
+  "source": 4,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "The summariser selects the most important sentences and needs no training data.",
+  "sourceText": "The summariser copies the most important sentences from a document. It needs no training data and runs on an ordinary laptop. Readers rated its summaries as accurate but not fluent. The method does not generate new sentences.",
+  "label": "supported"
+ },
+ {
+  "id": "s4-2",
+  "source": 4,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "People who read the output considered it correct, although it was hard to read smoothly.",
+  "sourceText": "The summariser copies the most important sentences from a document. It needs no training data and runs on an ordinary laptop. Readers rated its summaries as accurate but not fluent. The method does not generate new sentences.",
+  "label": "supported"
+ },
+ {
+  "id": "s4-3",
+  "source": 4,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "Readers rated the summaries as accurate and fluent.",
+  "sourceText": "The summariser copies the most important sentences from a document. It needs no training data and runs on an ordinary laptop. Readers rated its summaries as accurate but not fluent. The method does not generate new sentences.",
+  "label": "partially_supported"
+ },
+ {
+  "id": "s4-4",
+  "source": 4,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "The method generates new sentences.",
+  "sourceText": "The summariser copies the most important sentences from a document. It needs no training data and runs on an ordinary laptop. Readers rated its summaries as accurate but not fluent. The method does not generate new sentences.",
+  "label": "not_supported"
+ },
+ {
+  "id": "s4-5",
+  "source": 4,
+  "sourceLang": "en",
+  "claimLang": "ru",
+  "claim": "Метод требует большого размеченного корпуса и видеокарты.",
+  "sourceText": "The summariser copies the most important sentences from a document. It needs no training data and runs on an ordinary laptop. Readers rated its summaries as accurate but not fluent. The method does not generate new sentences.",
+  "label": "not_supported"
+ },
+ {
+  "id": "s5-1",
+  "source": 5,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "A cost factor of 12 took about 250 milliseconds per login.",
+  "sourceText": "Password hashing with a slow function limits offline guessing. In the experiment, a cost factor of 12 took about 250 milliseconds per login. Users did not notice the delay. A higher cost factor was not tested on mobile devices.",
+  "label": "supported"
+ },
+ {
+  "id": "s5-2",
+  "source": 5,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "Slow hashing makes it harder to guess stolen passwords offline.",
+  "sourceText": "Password hashing with a slow function limits offline guessing. In the experiment, a cost factor of 12 took about 250 milliseconds per login. Users did not notice the delay. A higher cost factor was not tested on mobile devices.",
+  "label": "supported"
+ },
+ {
+  "id": "s5-3",
+  "source": 5,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "A cost factor of 12 is suitable for servers and for mobile devices.",
+  "sourceText": "Password hashing with a slow function limits offline guessing. In the experiment, a cost factor of 12 took about 250 milliseconds per login. Users did not notice the delay. A higher cost factor was not tested on mobile devices.",
+  "label": "partially_supported"
+ },
+ {
+  "id": "s5-4",
+  "source": 5,
+  "sourceLang": "en",
+  "claimLang": "en",
+  "claim": "Users complained about the login delay.",
+  "sourceText": "Password hashing with a slow function limits offline guessing. In the experiment, a cost factor of 12 took about 250 milliseconds per login. Users did not notice the delay. A higher cost factor was not tested on mobile devices.",
+  "label": "not_supported"
+ },
+ {
+  "id": "s5-5",
+  "source": 5,
+  "sourceLang": "en",
+  "claimLang": "ru",
+  "claim": "Пользователи не заметили задержки при входе.",
+  "sourceText": "Password hashing with a slow function limits offline guessing. In the experiment, a cost factor of 12 took about 250 milliseconds per login. Users did not notice the delay. A higher cost factor was not tested on mobile devices.",
+  "label": "supported"
+ },
+ {
+  "id": "s6-1",
+  "source": 6,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "Каждая четвёртая цитата содержала неточность.",
+  "sourceText": "В работе сравнили два способа проверки цитирований. Эксперты проверили 300 цитат вручную. Каждая четвёртая цитата содержала неточность. Влияние опыта автора на число ошибок не изучалось.",
+  "label": "supported"
+ },
+ {
+  "id": "s6-2",
+  "source": 6,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "Эксперты вручную проверили 300 цитат.",
+  "sourceText": "В работе сравнили два способа проверки цитирований. Эксперты проверили 300 цитат вручную. Каждая четвёртая цитата содержала неточность. Влияние опыта автора на число ошибок не изучалось.",
+  "label": "supported"
+ },
+ {
+  "id": "s6-3",
+  "source": 6,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "Каждая четвёртая цитата полностью искажала смысл источника.",
+  "sourceText": "В работе сравнили два способа проверки цитирований. Эксперты проверили 300 цитат вручную. Каждая четвёртая цитата содержала неточность. Влияние опыта автора на число ошибок не изучалось.",
+  "label": "partially_supported"
+ },
+ {
+  "id": "s6-4",
+  "source": 6,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "Опытные авторы допускают меньше ошибок в цитатах.",
+  "sourceText": "В работе сравнили два способа проверки цитирований. Эксперты проверили 300 цитат вручную. Каждая четвёртая цитата содержала неточность. Влияние опыта автора на число ошибок не изучалось.",
+  "label": "not_supported"
+ },
+ {
+  "id": "s6-5",
+  "source": 6,
+  "sourceLang": "ru",
+  "claimLang": "en",
+  "claim": "One in four citations contained an inaccuracy.",
+  "sourceText": "В работе сравнили два способа проверки цитирований. Эксперты проверили 300 цитат вручную. Каждая четвёртая цитата содержала неточность. Влияние опыта автора на число ошибок не изучалось.",
+  "label": "supported"
+ },
+ {
+  "id": "s7-1",
+  "source": 7,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "Система показывает пять наиболее похожих тем из архива.",
+  "sourceText": "Система сравнивает тему новой работы с архивом прошлых лет. Она показывает пять наиболее похожих тем. Окончательное решение принимает кафедра. Система не оценивает качество самой работы.",
+  "label": "supported"
+ },
+ {
+  "id": "s7-2",
+  "source": 7,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "Окончательное решение о теме принимает кафедра.",
+  "sourceText": "Система сравнивает тему новой работы с архивом прошлых лет. Она показывает пять наиболее похожих тем. Окончательное решение принимает кафедра. Система не оценивает качество самой работы.",
+  "label": "supported"
+ },
+ {
+  "id": "s7-3",
+  "source": 7,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "Система находит похожие темы и автоматически отклоняет повторы.",
+  "sourceText": "Система сравнивает тему новой работы с архивом прошлых лет. Она показывает пять наиболее похожих тем. Окончательное решение принимает кафедра. Система не оценивает качество самой работы.",
+  "label": "partially_supported"
+ },
+ {
+  "id": "s7-4",
+  "source": 7,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "Система оценивает качество работы.",
+  "sourceText": "Система сравнивает тему новой работы с архивом прошлых лет. Она показывает пять наиболее похожих тем. Окончательное решение принимает кафедра. Система не оценивает качество самой работы.",
+  "label": "not_supported"
+ },
+ {
+  "id": "s7-5",
+  "source": 7,
+  "sourceLang": "ru",
+  "claimLang": "en",
+  "claim": "The final decision is made by the department.",
+  "sourceText": "Система сравнивает тему новой работы с архивом прошлых лет. Она показывает пять наиболее похожих тем. Окончательное решение принимает кафедра. Система не оценивает качество самой работы.",
+  "label": "supported"
+ },
+ {
+  "id": "s8-1",
+  "source": 8,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "При сбое задание запускается повторно не более трёх раз.",
+  "sourceText": "Очередь заданий хранится в базе данных. При сбое сервиса задание запускается повторно не более трёх раз. После этого пользователь видит сообщение об ошибке. Остальные проверки при этом продолжаются.",
+  "label": "supported"
+ },
+ {
+  "id": "s8-2",
+  "source": 8,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "Если одна проверка не удалась, остальные всё равно выполняются.",
+  "sourceText": "Очередь заданий хранится в базе данных. При сбое сервиса задание запускается повторно не более трёх раз. После этого пользователь видит сообщение об ошибке. Остальные проверки при этом продолжаются.",
+  "label": "supported"
+ },
+ {
+  "id": "s8-3",
+  "source": 8,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "Задание повторяется до успешного завершения.",
+  "sourceText": "Очередь заданий хранится в базе данных. При сбое сервиса задание запускается повторно не более трёх раз. После этого пользователь видит сообщение об ошибке. Остальные проверки при этом продолжаются.",
+  "label": "partially_supported"
+ },
+ {
+  "id": "s8-4",
+  "source": 8,
+  "sourceLang": "ru",
+  "claimLang": "ru",
+  "claim": "При сбое одной проверки все остальные останавливаются.",
+  "sourceText": "Очередь заданий хранится в базе данных. При сбое сервиса задание запускается повторно не более трёх раз. После этого пользователь видит сообщение об ошибке. Остальные проверки при этом продолжаются.",
+  "label": "not_supported"
+ },
+ {
+  "id": "s8-5",
+  "source": 8,
+  "sourceLang": "ru",
+  "claimLang": "en",
+  "claim": "The job queue is stored in the database.",
+  "sourceText": "Очередь заданий хранится в базе данных. При сбое сервиса задание запускается повторно не более трёх раз. После этого пользователь видит сообщение об ошибке. Остальные проверки при этом продолжаются.",
+  "label": "supported"
+ },
+ {
+  "id": "s9-1",
+  "source": 9,
+  "sourceLang": "kk",
+  "claimLang": "kk",
+  "claim": "Әдебиеттер тізіміндегі сілтемелердің 20%-ы ашылмады.",
+  "sourceText": "Зерттеуде студенттердің 80 жұмысы тексерілді. Әдебиеттер тізіміндегі сілтемелердің 20%-ы ашылмады. Қазақ тіліндегі дереккөздер аз болды. Мақалалардың мазмұны тексерілген жоқ.",
+  "label": "supported"
+ },
+ {
+  "id": "s9-2",
+  "source": 9,
+  "sourceLang": "kk",
+  "claimLang": "kk",
+  "claim": "Зерттеуде студенттердің 80 жұмысы тексерілді.",
+  "sourceText": "Зерттеуде студенттердің 80 жұмысы тексерілді. Әдебиеттер тізіміндегі сілтемелердің 20%-ы ашылмады. Қазақ тіліндегі дереккөздер аз болды. Мақалалардың мазмұны тексерілген жоқ.",
+  "label": "supported"
+ },
+ {
+  "id": "s9-3",
+  "source": 9,
+  "sourceLang": "kk",
+  "claimLang": "kk",
+  "claim": "Сілтемелердің 20%-ы ашылмады және мақалалардың мазмұны өзгерген.",
+  "sourceText": "Зерттеуде студенттердің 80 жұмысы тексерілді. Әдебиеттер тізіміндегі сілтемелердің 20%-ы ашылмады. Қазақ тіліндегі дереккөздер аз болды. Мақалалардың мазмұны тексерілген жоқ.",
+  "label": "partially_supported"
+ },
+ {
+  "id": "s9-4",
+  "source": 9,
+  "sourceLang": "kk",
+  "claimLang": "kk",
+  "claim": "Мақалалардың мазмұны толық тексерілді.",
+  "sourceText": "Зерттеуде студенттердің 80 жұмысы тексерілді. Әдебиеттер тізіміндегі сілтемелердің 20%-ы ашылмады. Қазақ тіліндегі дереккөздер аз болды. Мақалалардың мазмұны тексерілген жоқ.",
+  "label": "not_supported"
+ },
+ {
+  "id": "s9-5",
+  "source": 9,
+  "sourceLang": "kk",
+  "claimLang": "en",
+  "claim": "Twenty percent of the links did not open.",
+  "sourceText": "Зерттеуде студенттердің 80 жұмысы тексерілді. Әдебиеттер тізіміндегі сілтемелердің 20%-ы ашылмады. Қазақ тіліндегі дереккөздер аз болды. Мақалалардың мазмұны тексерілген жоқ.",
+  "label": "supported"
+ }
+]

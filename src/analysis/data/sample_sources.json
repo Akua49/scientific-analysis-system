@@ -1,0 +1,5 @@
+{
+ "1": "Link rot was measured in 1,200 student theses. After five years, 31% of the web links no longer opened. Links to university repositories were more stable than links to news sites. The study did not check whether the content of working links had changed.",
+ "2": "A bilingual encoder was trained on parallel sentences. It maps translations to nearby vectors. On short sentences the encoder found the correct translation in 92% of cases. Accuracy fell for long paragraphs, and no tests were made for low-resource languages.",
+ "3": "Password hashing with a slow function limits offline guessing. In the experiment, a cost factor of 12 took about 250 milliseconds per login. Users did not notice the delay. A higher cost factor was not tested on mobile devices."
+}

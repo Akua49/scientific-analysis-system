@@ -1,0 +1,6 @@
+digraph { rankdir=TB; nodesep=0.4; ranksep=0.65; compound=true; node [shape=box style="filled,rounded" fontname="Arial" fontsize=15 fontcolor=white fillcolor="#1168bd" color="#0b4884" margin="0.18,0.12"]; edge [fontname="Arial" fontsize=13 color="#555555"];
+ u [label="Student, supervisor, admin\n[Person]" fillcolor="#08427b"];
+ subgraph cluster_s { label="Scirevia [software system]"; fontname="Arial"; fontsize=15; style=dashed; color="#1168bd"; margin=16;
+ cl [label="Web client\n[HTML, CSS, JavaScript]\nUpload, settings, report"]; api [label="Server\n[Node.js, Express]\nAuth, upload, link check,\njobs, report"]; an [label="Analysis service\n[Python, FastAPI]\nStructure, metadata, citations,\nabstract, rules, topics"]; db [label="MongoDB\n[Database]\nUsers, documents, jobs, reports,\ntemplates, topics, files (GridFS)" shape=cylinder]; }
+ ext [label="Crossref, OpenAlex,\nSemantic Scholar\n[External]" fillcolor="#777777" color="#555555"]; web [label="Web sites, doi.org\n[External]" fillcolor="#777777" color="#555555"];
+ u->cl [label=" HTTPS"]; cl->api [label=" REST/JSON + JWT\n openapi-server.yaml"]; api->db [label=" Mongoose"]; api->an [label=" POST /analyze/{check} -> 202\n openapi-analysis.yaml"]; an->api [label=" POST /internal/jobs/{id}/result\n shared secret" style=dashed]; an->ext [label=" DOI, title"]; api->web [label=" HEAD / GET"]; }

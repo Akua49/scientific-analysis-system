@@ -1,0 +1,74 @@
+[
+ {
+  "DOI": "10.1371/journal.pone.0115253",
+  "title": [
+   "Scholarly Context Not Found: One in Five Articles Suffers from Reference Rot"
+  ],
+  "author": [
+   {
+    "family": "Klein"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.18653/v1/2022.acl-long.62",
+  "title": [
+   "Language-agnostic BERT Sentence Embedding"
+  ],
+  "author": [
+   {
+    "family": "Feng"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.48550/arxiv.2005.14165",
+  "title": [
+   "Language Models are Few-Shot Learners"
+  ],
+  "author": [
+   {
+    "family": "Brown"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "",
+  "title": [
+   "ROUGE: A Package for Automatic Evaluation of Summaries"
+  ],
+  "author": [
+   {
+    "family": "Lin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2004
+    ]
+   ]
+  }
+ }
+]
