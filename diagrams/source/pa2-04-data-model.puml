@@ -1,0 +1,49 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam classBackgroundColor #EAF3FC
+skinparam classBorderColor #1168BD
+hide circle
+hide methods
+class User {
+  _id
+  name, email unique
+  passwordHash
+  role: student|supervisor|admin
+}
+class Document {
+  _id, userId
+  filename, mimeType, fileId
+  language: ru|kk|en
+  extractedText, structure
+  uploadedAt, expiresAt
+}
+class CheckJob {
+  _id, documentId
+  checks[], llmConsent
+  requirements[], templateId
+  progress{check: status, attempt}
+  sharedWith[]
+}
+class Report {
+  _id, jobId unique
+  summary
+  sections{references, citations, ...}
+}
+class RequirementTemplate {
+  _id, ownerId, name
+  items[{type, value, text}]
+}
+class Topic {
+  _id
+  title, abstract
+  year, programme
+}
+User "1" -- "0..*" Document
+Document "1" -- "0..*" CheckJob
+CheckJob "1" -- "0..1" Report
+RequirementTemplate "0..1" -- "0..*" CheckJob
+User "1" -- "0..*" RequirementTemplate
+CheckJob ..> Topic : compared with
+@enduml

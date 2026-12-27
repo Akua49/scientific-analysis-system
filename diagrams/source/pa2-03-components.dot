@@ -1,0 +1,7 @@
+digraph { rankdir=TB; nodesep=0.3; ranksep=0.6; node [shape=box style="filled,rounded" fontname="Arial" fontsize=15 fontcolor=white fillcolor="#1168bd" color="#0b4884" margin="0.16,0.11"]; edge [fontname="Arial" fontsize=13 color="#555555"];
+ srv [label="Server\n[Container]" fillcolor="#08427b"];
+ subgraph cluster_a { label="Analysis service [container]    dark = in the PoC, light = planned"; fontname="Arial"; fontsize=15; style=dashed; color="#1168bd"; margin=16;
+ api [label="API\napi.py\nchecks secret, 202, callback"]; pre [label="Preprocessing\nstructure.py\nabstract, citations, references"]; meta [label="MetadataClient\nmetadata.py\nDOI and title match"]; cit [label="CitationVerifier\ncitations.py\nfragment, label, warnings"];
+ abs [label="AbstractChecker\nSCI-25" fillcolor="#cfe3f7" fontcolor="#1d1d1f"]; req [label="RequirementChecker\nSCI-29" fillcolor="#cfe3f7" fontcolor="#1d1d1f"]; top [label="TopicSimilarity\nSCI-29" fillcolor="#cfe3f7" fontcolor="#1d1d1f"]; nli [label="Embeddings + NLI\nSCI-24" fillcolor="#cfe3f7" fontcolor="#1d1d1f"]; }
+ cr [label="Crossref\n[External]" fillcolor="#777777" color="#555555"];
+ srv->api [label=" REST" dir=both]; api->pre; api->abs; api->req; api->top; pre->meta [label=" references"]; pre->cit [label=" citations"]; meta->cr; meta->cit [label=" source text"]; cit->nli [style=dashed label=" replaces TF-IDF"]; abs->nli [style=dashed]; top->nli [style=dashed]; }

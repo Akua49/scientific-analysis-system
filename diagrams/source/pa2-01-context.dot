@@ -1,0 +1,6 @@
+digraph { rankdir=TB; nodesep=0.35; ranksep=0.7; node [shape=box style="filled,rounded" fontname="Arial" fontsize=15 fontcolor=white color="#0b4884" margin="0.18,0.12"]; edge [fontname="Arial" fontsize=13 color="#555555"];
+ st [label="Student / author\n[Person]" fillcolor="#08427b"]; sv [label="Supervisor\n[Person]" fillcolor="#08427b"]; ad [label="Norm-control / admin\n[Person]" fillcolor="#08427b"];
+ sys [label="Scirevia\n[Software system]\nChecks references, citations, abstract,\nrequirements and topic; returns one report" fillcolor="#1168bd" fontsize=16];
+ sch [label="Scholarly APIs\n[External]\nCrossref, OpenAlex,\nSemantic Scholar" fillcolor="#777777" color="#555555"]; web [label="Web sites, doi.org\n[External]" fillcolor="#777777" color="#555555"]; llm [label="LLM API (optional)\n[External]\noff by default" fillcolor="#777777" color="#555555" style="filled,rounded,dashed"];
+ st->sys [label=" uploads document,\n reads report"]; sv->sys [label=" reads shared\n reports"]; ad->sys [label=" manages templates\n and topic archive"];
+ sys->sch [label=" DOI, title\n (HTTPS)"]; sys->web [label=" link check\n (HTTP)"]; sys->llm [style=dashed label=" text, only\n with consent"]; }

@@ -1,0 +1,35 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam sequenceMessageAlign center
+actor Student as S
+participant "Client" as C
+participant "Server" as A
+database "MongoDB" as D
+participant "Analysis\nservice" as N
+participant "Crossref" as X
+S -> C : choose file, checks
+C -> A : POST /documents
+A -> D : save document
+C -> A : POST /checks
+A -> D : job: queued
+A --> C : 202 {jobId}
+A -> N : POST /analyze/citations (secret)
+N --> A : 202
+N -> X : DOI or title
+X --> N : metadata, abstract
+N -> N : find fragment, set label, add warnings
+N -> A : POST /internal/jobs/{id}/result
+A -> D : save result once per attempt
+alt no callback before the timeout
+A -> N : retry (at most 3 attempts)
+A -> D : check: failed, other checks go on
+end
+loop every 5 s
+C -> A : GET /checks/{jobId}
+A --> C : progress
+end
+C -> A : GET /checks/{jobId}/report
+A --> C : report
+@enduml
